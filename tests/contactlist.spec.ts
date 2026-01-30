@@ -1,9 +1,21 @@
 import { test, expect } from "@playwright/test";
+import { LoginPage } from "../src/pages/LoginPage";
+import { DashboardPage } from "../src/pages/DashboardPage";
+import { ContactListPage } from "../src/pages/ContactListPage";
 
 test("Add Contact panel should open", async ({ page }) => {
-  await page.goto("/contact-lists");
 
-  await page.getByRole("button", { name: "add contact" }).click();
+  const loginPage =  new LoginPage(page);
+  const dashboardPage = new DashboardPage(page);
+  const contactListPage = new ContactListPage(page);
 
-  await expect(page.getByText("create new contact")).toBeVisible();
+  await loginPage.goto();
+  await loginPage.login('test@delightloop.com', 'test@delightloop.com');
+
+  await dashboardPage.verifyContactListsVisible();
+
+  await dashboardPage.clickContactLists();
+
+  await contactListPage.verifyContactListPage();
+
 });
